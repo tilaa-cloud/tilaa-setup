@@ -7,13 +7,17 @@ const installer_version = '1.0.0'
 const version = '1.0.38'
 
 export const runCli = async (command: string): Promise<number> => {
-  core.exportVariable('TILAA_PASSWORD', core.getInput('password'))
+  const password: string = core.getInput('password', { required: false })
+  const apikey: string = core.getInput('API_key', { required: false })
+  core.exportVariable('NEXAA_PASSWORD', password)
+  core.exportVariable('NEXAA_APIKEY', apikey)
 
-  const res = await exec.exec('nexaa', [
-    command,
-    '-u',
-    core.getInput('username')
-  ])
+  let res
+  if (apikey === '') {
+    res = await exec.exec('nexaa', [command, '-u', core.getInput('username')])
+  } else {
+    res = await exec.exec('nexaa', [command])
+  }
 
   if (res !== 0) {
     throw new Error(`failed to run command, code: ${res || 'null'}`)

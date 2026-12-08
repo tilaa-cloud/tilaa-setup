@@ -1,20 +1,23 @@
 name: 'tilaa-setup'
-description: 'Action to setup tilaa cli'
+description: 'Action to setup Nexaa cli'
 author: 'Tilaa'
 
 # Add your action's branding here. This will appear on the GitHub Marketplace.
 branding:
-  icon: 'heart'
-  color: 'red'
+  icon: 'cloud'
+  color: 'green'
 
 # Define your inputs here.
 inputs:
   username:
-    description: 'Your tilaa username'
-    required: true
+    description: 'Your Nexaa username'
+    required: false
   password:
-    description: 'Your tilaa password'
-    required: true
+    description: 'Your Nexaa password'
+    required: false
+  API_key:
+    description: 'Your API key'
+    required: false
 
 runs:
   using: node20
